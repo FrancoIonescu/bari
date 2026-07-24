@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghid Terase Bari 2026 🇮🇹</title>
+  
+  <!-- Leaflet CSS pentru Hartă -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🍕 Terase Bari - Vacanta 2026 🌊</h1>
+    <p>Apasa pe cercurile rosii de pe harta sau pe cardurile din lista pentru detalii!</p>
+  </header>
+
+  <main class="container">
+    <!-- Secțiunea Hărții -->
+    <section id="map-section">
+      <div id="map"></div>
+    </section>
+
+    <!-- Modal / Panou Detalii Terasa Selectată -->
+    <aside id="details-panel" class="hidden">
+      <button id="close-btn">&times;</button>
+      <img id="terrace-img" src="" alt="Imagine Terasă">
+      <div class="panel-content">
+        <span id="terrace-badge" class="badge">Ieftin</span>
+        <h2 id="terrace-name">Nume Terasă</h2>
+        <p id="terrace-desc">Descriere...</p>
+        <div class="price-info">
+          <strong>Preț estimat:</strong> <span id="terrace-price">-</span>
+        </div>
+        <a id="terrace-link" href="#" target="_blank" class="maps-btn">Deschide în Google Maps 📍</a>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
