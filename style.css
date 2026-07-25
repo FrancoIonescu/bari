@@ -1,8 +1,9 @@
 :root {
-  --primary-color: #e63946;
+  --primary-color: #2a9d8f;
   --bg-color: #f8f9fa;
   --card-bg: #ffffff;
   --text-color: #1d3557;
+  --accent-color: #457b9d;
 }
 
 * {
@@ -15,8 +16,6 @@
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
-  margin: 0;
-  padding: 0;
 }
 
 header {
@@ -24,19 +23,42 @@ header {
   color: white;
   text-align: center;
   padding: 1rem;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  height: 90px;
 }
 
 header h1 {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   margin-bottom: 0.2rem;
+}
+
+/* Nav-tabs */
+.nav-tabs {
+  display: flex;
+  justify-content: center;
+  background: #1d3557;
+  gap: 10px;
+  padding: 8px;
+}
+
+.nav-tabs button {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.nav-tabs button.active, .nav-tabs button:hover {
+  background: white;
+  color: #1d3557;
 }
 
 .container {
   position: relative;
   width: 100vw;
-  height: calc(100vh - 90px); /* Ocupă tot ecranul minus header-ul */
+  height: calc(100vh - 130px);
 }
 
 #map-section, #map {
@@ -44,7 +66,7 @@ header h1 {
   height: 100%;
 }
 
-/* Sidebar pentru detalii */
+/* Sidebar Detalii */
 #details-panel {
   position: absolute;
   top: 20px;
@@ -54,7 +76,7 @@ header h1 {
   background: var(--card-bg);
   border-radius: 12px;
   box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-  z-index: 10000; /* Asigură că stă deasupra hărții */
+  z-index: 10000;
   overflow-y: auto;
   transition: all 0.3s ease-in-out;
 }
@@ -107,45 +129,94 @@ header h1 {
   background: #e76f51;
 }
 
-#terrace-name {
-  font-size: 1.2rem;
-  margin-bottom: 8px;
-}
-
-#terrace-desc {
-  font-size: 0.9rem;
-  color: #555;
-  line-height: 1.4;
-  margin-bottom: 12px;
-}
-
-.price-info {
-  margin-bottom: 15px;
-  font-size: 0.85rem;
-}
+#terrace-name { font-size: 1.2rem; margin-bottom: 8px; }
+#terrace-desc { font-size: 0.9rem; color: #555; line-height: 1.4; margin-bottom: 12px; }
+.price-info { margin-bottom: 15px; font-size: 0.85rem; }
 
 .maps-btn {
   display: block;
   text-align: center;
-  background: #457b9d;
+  background: var(--accent-color);
   color: white;
   text-decoration: none;
   padding: 10px;
   border-radius: 6px;
   font-weight: bold;
-  transition: background 0.2s;
 }
 
-.maps-btn:hover {
-  background: #1d3557;
+#itinerary-section {
+  padding: 2rem 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+#itinerary-section h2 {
+  text-align: center;
+  color: #1d3557;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 2rem;
+  font-weight: bold;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-left: 3px solid #457b9d;
+  padding-left: 20px;
+  margin-left: 10px;
+}
+
+.timeline-item {
+  position: relative;
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -28px;
+  top: 18px;
+  width: 12px;
+  height: 12px;
+  background: #e63946;
+  border-radius: 50%;
+}
+
+.time-badge {
+  display: inline-block;
+  background: #e63946;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.timeline-content h3 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  color: #1d3557;
+}
+
+.timeline-content p {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+.hidden-section {
+  display: none !important;
 }
 
 @media (max-width: 600px) {
-  #details-panel {
-    top: auto;
-    bottom: 10px;
-    left: 10px;
-    right: 10px;
-    width: auto;
-  }
+  #details-panel { top: auto; bottom: 10px; left: 10px; right: 10px; width: auto; }
 }

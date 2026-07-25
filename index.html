@@ -3,26 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ghid Terase Bari 2026 🇮🇹</title>
+  <title>Vacanță Bari 2026 🇮🇹</title>
   
-  <!-- Leaflet CSS pentru Hartă -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header>
-    <h1>🍕 Terase Bari - Vacanta 2026 🌊</h1>
-    <p>Apasa pe cercurile rosii de pe harta sau pe cardurile din lista pentru detalii!</p>
+    <h1>🇮🇹 Vacanța Noastră în Bari & Apulia</h1>
+    <p>🟢 Terase Ieftine | 🔴 Fancy | 🏠 Cazare | 🚆 Traseu 1 Zi</p>
   </header>
 
+  <nav class="nav-tabs">
+    <button id="btn-terase" class="active">🍕 Terase Bari</button>
+    <button id="btn-traseu">🚌 Traseu 1 Zi (Polignano + Monopoli + Alberobello)</button>
+  </nav>
+
   <main class="container">
-    <!-- Secțiunea Hărții -->
     <section id="map-section">
       <div id="map"></div>
     </section>
 
-    <!-- Modal / Panou Detalii Terasa Selectată -->
     <aside id="details-panel" class="hidden">
       <button id="close-btn">&times;</button>
       <img id="terrace-img" src="" alt="Imagine Terasă">
@@ -38,7 +40,51 @@
     </aside>
   </main>
 
-  <!-- Leaflet JS -->
+  <section id="itinerary-section" class="hidden-section">
+    <h2>🗺️ Traseu 1 Zi Full: Transport Public</h2>
+    <p class="subtitle">Bari ➔ Polignano a Mare ➔ Monopoli ➔ Alberobello ➔ Bari</p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="time-badge">08:30 - 09:00</div>
+        <div class="timeline-content">
+          <h3>🚆 Pasul 1: Bari Centrale ➔ Polignano a Mare</h3>
+          <p><strong>Mijloc de transport:</strong> Tren regional Trenitalia (~25-30 min | ~2.80€)</p>
+          <p><strong>Activități (09:00 - 11:30):</strong> Plimbare pe străduțele albe, poze la faimosul punct panoramic <em>Ponte di Polignano</em> și plaja dintre stânci <em>Lama Monachile</em>.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="time-badge">11:30 - 11:35</div>
+        <div class="timeline-content">
+          <h3>🚆 Pasul 2: Polignano a Mare ➔ Monopoli</h3>
+          <p><strong>Mijloc de transport:</strong> Tren regional Trenitalia (~5 min | ~1.30€)</p>
+          <p><strong>Activități (11:35 - 15:00):</strong> Vizită în <em>Porto Vecchio</em> (portul vechi cu bărcuțe albastre), Castelul Carlo V și <strong>prânz cu pește / fructe de mare proaspete</strong> la o terasă din centru.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="time-badge">15:00 - 16:00</div>
+        <div class="timeline-content">
+          <h3>🚌 Pasul 3: Monopoli ➔ Alberobello</h3>
+          <p><strong>Mijloc de transport:</strong> Autobuz regional FSE / Ferrovie del Sud Est (~50 min | ~3.00€)</p>
+          <p><strong>Activități (16:00 - 19:30):</strong> Explorat căsuțele tradiționale <em>Trulli</em> în cartierul <em>Rione Monti</em>, poze din cel mai înalt punct panoramic și suveniruri locale.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="time-badge">19:30 - 20:35</div>
+        <div class="timeline-content">
+          <h3>🚌 Pasul 4: Întoarcere Alberobello ➔ Bari</h3>
+          <p><strong>Mijloc de transport:</strong> Autobuz direct FSE sau Flixbus (~1h 05min | ~4.50€)</p>
+          <p><strong>Final de zi:</strong> Ajungeți înapoi la gara Bari Centrale / Via Capruzzi, la doar 10 min de mers pe jos de cazare!</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="script.js"></script>
 </body>
