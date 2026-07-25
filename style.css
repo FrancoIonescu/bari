@@ -4,61 +4,77 @@
   --card-bg: #ffffff;
   --text-color: #1d3557;
   --accent-color: #457b9d;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent; 
 }
 
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
+  -webkit-font-smoothing: antialiased; 
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 header {
   background: var(--primary-color);
   color: white;
   text-align: center;
-  padding: 1rem;
+  padding: calc(0.8rem + var(--safe-top)) 1rem 0.8rem 1rem; 
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 header h1 {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
   margin-bottom: 0.2rem;
 }
 
-/* Nav-tabs */
 .nav-tabs {
   display: flex;
   justify-content: center;
   background: #1d3557;
-  gap: 10px;
-  padding: 8px;
+  gap: 8px;
+  padding: 8px 12px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
 .nav-tabs button {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.15);
   color: white;
-  border: 1px solid rgba(255,255,255,0.3);
-  padding: 8px 16px;
+  border: none;
+  padding: 10px 16px;
   border-radius: 20px;
   cursor: pointer;
-  font-weight: bold;
-  transition: all 0.2s;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s ease-in-out;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
-.nav-tabs button.active, .nav-tabs button:hover {
+.nav-tabs button.active, 
+.nav-tabs button:active {
   background: white;
   color: #1d3557;
+  transform: scale(0.98); 
 }
 
 .container {
   position: relative;
   width: 100vw;
-  height: calc(100vh - 130px);
+  height: calc(100vh - 110px);
+  height: calc(100dvh - 110px); 
 }
 
 #map-section, #map {
@@ -66,7 +82,6 @@ header h1 {
   height: 100%;
 }
 
-/* Sidebar Detalii */
 #details-panel {
   position: absolute;
   top: 20px;
@@ -74,64 +89,86 @@ header h1 {
   width: 320px;
   max-height: calc(100% - 40px);
   background: var(--card-bg);
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
   z-index: 10000;
   overflow-y: auto;
-  transition: all 0.3s ease-in-out;
+  -webkit-overflow-scrolling: touch; 
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
 }
 
 #details-panel.hidden {
   opacity: 0;
   pointer-events: none;
-  transform: translateX(30px);
+  transform: translateY(20px);
 }
 
 #close-btn {
   position: absolute;
-  top: 10px;
-  right: 15px;
-  background: rgba(0, 0, 0, 0.6);
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px); 
   color: white;
   border: none;
-  font-size: 1.3rem;
-  width: 30px;
-  height: 30px;
+  font-size: 1.2rem;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   z-index: 10;
 }
 
 #terrace-img {
   width: 100%;
-  height: 160px;
+  height: 170px;
   object-fit: cover;
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
 }
 
 .panel-content {
-  padding: 1rem;
+  padding: 1.2rem;
 }
 
 .badge {
   display: inline-block;
-  padding: 4px 8px;
-  font-size: 0.8rem;
-  font-weight: bold;
-  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 12px;
   background: #2a9d8f;
   color: white;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .badge.fancy {
   background: #e76f51;
 }
 
-#terrace-name { font-size: 1.2rem; margin-bottom: 8px; }
-#terrace-desc { font-size: 0.9rem; color: #555; line-height: 1.4; margin-bottom: 12px; }
-.price-info { margin-bottom: 15px; font-size: 0.85rem; }
+#terrace-name { 
+  font-size: 1.25rem; 
+  font-weight: 700;
+  margin-bottom: 6px; 
+}
+
+#terrace-desc { 
+  font-size: 0.9rem; 
+  color: #555; 
+  line-height: 1.4; 
+  margin-bottom: 12px; 
+}
+
+.price-info { 
+  margin-bottom: 16px; 
+  font-size: 0.85rem; 
+}
 
 .maps-btn {
   display: block;
@@ -139,78 +176,89 @@ header h1 {
   background: var(--accent-color);
   color: white;
   text-decoration: none;
-  padding: 10px;
-  border-radius: 6px;
-  font-weight: bold;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: opacity 0.2s;
+}
+
+.maps-btn:active {
+  opacity: 0.8;
 }
 
 #itinerary-section {
-  padding: 2rem 1rem;
+  padding: 1.5rem 1rem calc(2rem + var(--safe-bottom)) 1rem;
   max-width: 800px;
   margin: 0 auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 #itinerary-section h2 {
   text-align: center;
   color: #1d3557;
+  font-size: 1.3rem;
 }
 
 .subtitle {
   text-align: center;
   color: #666;
-  margin-bottom: 2rem;
-  font-weight: bold;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .timeline {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   border-left: 3px solid #457b9d;
-  padding-left: 20px;
-  margin-left: 10px;
+  padding-left: 16px;
+  margin-left: 8px;
 }
 
 .timeline-item {
   position: relative;
   background: white;
-  padding: 15px;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
 
 .timeline-item::before {
   content: '';
   position: absolute;
-  left: -28px;
-  top: 18px;
+  left: -24px;
+  top: 20px;
   width: 12px;
   height: 12px;
   background: #e63946;
   border-radius: 50%;
+  box-shadow: 0 0 0 3px white;
 }
 
 .time-badge {
   display: inline-block;
   background: #e63946;
   color: white;
-  font-size: 0.8rem;
-  font-weight: bold;
-  padding: 2px 8px;
-  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
   margin-bottom: 8px;
 }
 
 .timeline-content h3 {
-  font-size: 1.1rem;
+  font-size: 1rem;
   margin-bottom: 6px;
   color: #1d3557;
 }
 
 .timeline-content p {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   margin-bottom: 6px;
   color: #444;
+  line-height: 1.4;
 }
 
 .hidden-section {
@@ -218,5 +266,21 @@ header h1 {
 }
 
 @media (max-width: 600px) {
-  #details-panel { top: auto; bottom: 10px; left: 10px; right: 10px; width: auto; }
+  #details-panel { 
+    top: auto; 
+    bottom: calc(10px + var(--safe-bottom)); 
+    left: 12px; 
+    right: 12px; 
+    width: auto; 
+    max-height: 50vh;
+  }
+
+  #details-panel.hidden {
+    transform: translateY(100%);
+  }
+
+  .nav-tabs button {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
 }
